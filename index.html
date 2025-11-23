@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serpil Aydınlar - Hacamat Merkezi</title>
+
+<!-- Google Fonts (korundu) -->
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;700&family=Nunito:wght@300;600;800&display=swap" rel="stylesheet">
+
+<!-- styles.css içeriği inline olarak eklendi -->
+<style>
+/* Temel değişkenler — şifa / hacamat teması */
+:root{
+  --bg: #f7f3ef;
+  --card: #ffffff;
+  --muted: #7b6b60;
+  --accent: #b33a2f; /* sıcak kırmızı/kahverengi ton */
+  --accent-2: #7eb27e; /* sakinleştirici yeşil vurgusu */
+  --shadow: 0 8px 24px rgba(26,20,15,0.08);
+  --radius: 14px;
+  --glass: rgba(255,255,255,0.7);
+  --hero-img: url("images/healing.jpg");   /* büyük arka plan (şifa, bitkiler vb.) */
+  --cupping-img: url("images/cupping.jpg"); /* küçük dekoratif görsel (hacamat/uygulama) */
+}
+
+/* Global */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:
+    radial-gradient(1200px 600px at 10% 10%, rgba(126,178,126,0.06), transparent 15%),
+    radial-gradient(1000px 400px at 90% 90%, rgba(179,58,47,0.04), transparent 10%),
+    var(--bg);
+  color:#2a2a2a;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.55;
+  padding-bottom:80px; /* whatsapp butonu için boşluk */
+}
+
+/* Konteyner ve düzen */
+.container{max-width:1100px;margin:28px auto;padding:24px}
+.header-note{color:var(--muted);font-size:0.95rem}
+
+/* Header / hero */
+header{padding:40px 0 10px}
+header{
+  position:relative;
+  /* katmanlı arka plan: hafif doku + fotoğraf + yumuşak beyaz örtü */
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.86), rgba(247,243,239,0.65)),
+    radial-gradient(800px 300px at 10% 20%, rgba(126,178,126,0.06), transparent 20%),
+    var(--hero-img);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.hero{
+  display:flex;
+  gap:28px;
+  align-items:center;
+  justify-content:space-between;
+}
+.hero-left{flex:1;min-width:240px}
+.hero-right{width:180px;height:150px;display:flex;align-items:center;justify-content:center}
+.hero-right{
+  width:200px;
+  height:140px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:12px;
+  background-image: var(--cupping-img);
+  background-size:contain;
+  background-repeat:no-repeat;
+  background-position:center;
+  box-shadow: 0 10px 28px rgba(46,34,28,0.06);
+  transform: translateY(0);
+}
+header h1, .hero h1{font-family:"Merriweather", serif;margin:0;font-size:36px;color:var(--accent)}
+header .tagline{margin:8px 0;color:var(--muted);font-weight:600}
+.hero-lead{margin:12px 0;color:var(--muted);max-width:60%}
+
+/* Kart stili */
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), var(--card));
+  border-radius:var(--radius);
+  padding:22px;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(46,34,28,0.04);
+}
+
+/* Grid düzen: hizmetler + ss */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+
+/* Hizmet listesi */
+.services{list-style:none;margin:0;padding:0;color:var(--muted)}
+.services li{padding:8px 0;border-bottom:1px dashed rgba(0,0,0,0.04)}
+.services li:last-child{border-bottom:0}
+
+/* Başlıklar */
+h2{font-family:"Merriweather", serif;color:var(--accent);margin-top:0;margin-bottom:10px}
+/* küçük metinler */
+.small{color:var(--muted);font-size:0.9rem}
+
+/* Link ve butonlar */
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.btn{
+  display:inline-block;padding:10px 18px;border-radius:999px;font-weight:700;letter-spacing:0.2px;
+  transition:transform .14s ease, box-shadow .14s ease;
+  text-decoration:none;color:white;
+}
+.btn-primary{background:linear-gradient(180deg,var(--accent), #8c2b25);box-shadow:0 8px 20px rgba(179,58,47,0.12)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(179,58,47,0.16)}
+
+/* WhatsApp hızlı iletişim */
+.whatsapp-btn{
+  position:fixed;right:20px;bottom:20px;z-index:60;
+  display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(180deg,#25d366,#1aa65b);color:#fff;
+  padding:14px 16px;border-radius:999px;font-weight:800;box-shadow:0 14px 36px rgba(37,211,102,0.18);
+  text-decoration:none;font-size:15px;
+  transform:translateY(0);transition:transform .18s cubic-bezier(.2,.9,.3,1),box-shadow .18s;
+}
+.whatsapp-btn:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(37,211,102,0.2)}
+/* hafif pulse animasyonu */
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.16) }
+  70% { box-shadow: 0 0 0 12px rgba(37,211,102,0.02) }
+  100% { box-shadow: 0 0 0 0 rgba(37,211,102,0) }
+}
+.whatsapp-btn::after{
+  content:"";position:absolute;right:14px;bottom:14px;width:10px;height:10px;border-radius:50%;
+  background:rgba(255,255,255,0.14);mix-blend-mode:screen;animation:pulse 2.8s infinite;
+}
+
+/* dekoratif "şifa" rozet */
+.badge{
+  background: linear-gradient(135deg,var(--accent-2), rgba(126,178,126,0.2));
+  color:#fff;padding:10px 16px;border-radius:18px;font-weight:700;
+  box-shadow:0 8px 20px rgba(126,178,126,0.12);font-size:1.05rem;
+}
+
+/* Mobil üst bar ve açılır menü */
+.mobile-bar{
+  display:none;
+  position:fixed;top:0;left:0;right:0;height:52px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9));
+  border-bottom:1px solid rgba(0,0,0,0.04);z-index:80;
+  display:flex;align-items:center;justify-content:space-between;padding:0 14px;
+}
+.menu-btn{background:transparent;border:0;font-size:22px;padding:8px;cursor:pointer}
+.tel-btn{color:var(--accent);font-weight:700;text-decoration:none}
+
+/* Mobil açılır navigasyon */
+.mobile-nav{
+  position:fixed;top:52px;left:0;right:0;background:var(--card);
+  box-shadow:0 12px 30px rgba(0,0,0,0.06);
+  transform:translateY(-12px);opacity:0;pointer-events:none;
+  transition:opacity .18s, transform .2s;display:flex;flex-direction:column;
+  gap:8px;padding:12px 16px;z-index:79;border-bottom-left-radius:10px;border-bottom-right-radius:10px;
+}
+.mobile-nav.open{transform:translateY(0);opacity:1;pointer-events:auto}
+.mobile-nav a{padding:10px 8px;border-radius:8px;color:var(--muted);text-decoration:none}
+.mobile-nav a:hover{background:rgba(0,0,0,0.03);color:var(--accent)}
+
+/* İçeriğin mobil bar kadar aşağıda başlaması için sınıf */
+body.has-mobilebar{padding-top:64px}
+
+/* Footer */
+.site-footer{
+  margin-top:34px;padding:28px 0;
+  background:linear-gradient(180deg, rgba(240,237,233,0.6), var(--bg));
+  border-top:1px solid rgba(0,0,0,0.04);
+}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;align-items:start;padding-bottom:6px}
+.footer-bottom{border-top:1px solid rgba(0,0,0,0.04);padding-top:12px;display:flex;justify-content:space-between;align-items:center}
+.site-footer h3, .site-footer h4{margin:0 0 8px 0;color:var(--accent)}
+
+/* Responsive */
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .hero{flex-direction:column;align-items:flex-start}
+  .hero-lead{max-width:100%}
+  .hero-right{width:120px;height:120px;margin-top:8px}
+  .container{padding:18px}
+  .mobile-bar{display:flex}
+  .container.hero{padding-top:12px}
+  body{padding-bottom:120px}
+  .footer-grid{grid-template-columns:1fr;gap:12px}
+  .site-footer{padding:18px 0}
+  h1{font-size:28px}
+  .hero-lead{max-width:100%}
+  .container{padding:14px}
+}
+
+/* Yüzen dekoratif şekiller ve hero overlap */
+.float-shape{
+  position:absolute;border-radius:50%;opacity:0.95;filter:blur(10px);z-index:2;
+  transform-origin:center;mix-blend-mode:soft-light;
+}
+.shape-1{
+  width:140px;height:140px;left:6%;top:6%;
+  background:linear-gradient(135deg, rgba(126,178,126,0.18), rgba(126,178,126,0.04));
+  animation: float 6s ease-in-out infinite;
+}
+.shape-2{
+  width:100px;height:100px;right:8%;top:18%;
+  background:linear-gradient(135deg, rgba(179,58,47,0.14), rgba(179,58,47,0.03));
+  animation: float 7.2s ease-in-out infinite;
+}
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg) }
+  50% { transform: translateY(-12px) rotate(6deg) }
+  100% { transform: translateY(0) rotate(0deg) }
+}
+
+/* Hero SVG örtüsü */
+.hero-wave{position:absolute;left:0;right:0;bottom:-1px;height:64px;z-index:3;pointer-events:none}
+
+/* Görsel galeri */
+.visual-feast .gallery-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px;
+}
+.img-card{position:relative;overflow:hidden;border-radius:12px;box-shadow:0 10px 30px rgba(20,15,10,0.06)}
+.img-card img{width:100%;height:220px;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+.img-card figcaption{
+  position:absolute;left:12px;bottom:12px;background:linear-gradient(180deg, rgba(0,0,0,0.36), rgba(0,0,0,0.18));
+  color:#fff;padding:8px 12px;border-radius:10px;font-weight:700;font-size:0.95rem;backdrop-filter: blur(4px);
+  transform:translateY(6px);opacity:0;transition:all .32s ease;
+}
+.img-card:hover img{transform:scale(1.08)}
+.img-card:hover figcaption{transform:translateY(0);opacity:1}
+
+/* Reveal animasyonu (scroll) */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+.reveal.in-view{opacity:1;transform:translateY(0)}
+
+/* Responsive galeri */
+@media (max-width:1100px){
+  .visual-feast .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .img-card img{height:180px}
+}
+@media (max-width:600px){
+  .visual-feast .gallery-grid{grid-template-columns:1fr;gap:12px}
+  .img-card img{height:260px}
+  .shape-1,.shape-2{display:none} /* mobilde şekiller kapanır */
+}
+/* Hafif parallax efektini destekle (sade) */
+header{background-attachment:fixed}
+@media (max-width:900px){ header{background-attachment:scroll} }
+
+/* Güçlendirilmiş arka plan kupaları — hero içeriğinin arkasında kalır */
+header{ position:relative; overflow:visible; }
+
+/* container.hero öne taşınsın, dekorlar altında kalsın */
+.container.hero{ position:relative; z-index:4; }
+
+/* Var olan inline SVG cup-deco'ları daha belirgin hale getirildi (güncelleme) */
+.cup-deco{
+  position:absolute;
+  width:420px; height:auto;                      /* daha büyük */
+  opacity:0.56;                                  /* belirginlik daha da arttı */
+  pointer-events:none;
+  z-index:2; /* container.hero z-index 4 olduğu için arkada kalacak */
+  mix-blend-mode:normal;                         /* renkler daha net olsun */
+  filter: blur(0.1px) saturate(1.18) contrast(1.06) drop-shadow(0 22px 38px rgba(18,12,10,0.12));
+  transform-origin:center;
+  transition:transform .5s ease, opacity .4s ease;
+}
+
+/* Konumlandırma ve yoğunluk ayarları */
+.cup-1{
+  left:-30px;
+  bottom:-12%;
+  transform:scale(1.6) rotate(-8deg);
+  animation: slowFloatCup 8.8s ease-in-out infinite;
+  opacity:0.52;
+}
+.cup-2{
+  right:-18px;
+  top:2%;
+  transform:scale(1.35) rotate(10deg);
+  animation: slowFloatCup 10s ease-in-out infinite;
+  opacity:0.46;
+}
+
+/* Pseudo-element kupaların yoğunluğunu ve boyutunu arttır */
+header::before,
+header::after{
+  content:"";
+  position:absolute;
+  width:340px;
+  height:220px;
+  background-size:contain;
+  background-repeat:no-repeat;
+  opacity:0.34;           /* daha görünür */
+  pointer-events:none;
+  z-index:0;
+  transform-origin:center;
+  filter: blur(0.2px) saturate(1.06) drop-shadow(0 8px 22px rgba(0,0,0,0.06));
+}
+
+/* Sol alt küçük kupa (yeşil ton) - yoğunluk arttı */
+header::before{
+  left:3%;
+  bottom:6%;
+  transform:rotate(-8deg) scale(1.12);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'><path d='M8 18 C8 38 92 38 92 18 L92 46 C92 58 8 58 8 46 Z' fill='%237eb27e' opacity='0.32'/><ellipse cx='50' cy='14' rx='38' ry='10' fill='white' opacity='0.16'/></svg>");
+}
+
+/* Sağ üst küçük kupa (kırmızı ton) - yoğunluk arttı */
+header::after{
+  right:4%;
+  top:6%;
+  transform:rotate(6deg) scale(1.04);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'><path d='M12 20 C12 36 88 36 88 20 L88 44 C88 56 12 56 12 44 Z' fill='%23b33a2f' opacity='0.28'/><ellipse cx='50' cy='14' rx='34' ry='9' fill='white' opacity='0.14'/></svg>");
+}
+
+/* Hover/etkileşimde vurguyu koru */
+.container.hero:hover .cup-deco,
+header:hover::before,
+header:hover::after{
+  transform:translateY(-10px) scale(1.04) rotate(0deg);
+  opacity:0.6;
+}
+
+/* Mobilde gizlemeye devam et (yapıyı bozmayalım) */
+@media (max-width:900px){
+  .cup-deco{ display:none !important }
+  header::before, header::after{ display:none !important }
+}
+
+/* Basit cup float animasyonu */
+@keyframes slowFloatCup {
+  0% { transform: translateY(0) rotate(-6deg) scale(1) }
+  50% { transform: translateY(-12px) rotate(6deg) scale(1.03) }
+  100% { transform: translateY(0) rotate(-6deg) scale(1) }
+}
+</style>
+
+</head>
+<body>
+
+<!-- Mobil üst bar ve açılır menü -->
+<div class="mobile-bar" aria-hidden="false">
+  <button class="menu-btn" aria-label="Menü">☰</button>
+  <a class="tel-btn" href="tel:+905055450919">0 505 545 09 19</a>
+</div>
+
+<nav class="mobile-nav" aria-hidden="true">
+  <a href="#hizmetler">Hizmetler</a>
+  <a href="#hacamat-nedir">Hacamat Nedir</a>
+  <a href="#iletisim">İletişim</a>
+</nav>
+
+<header>
+  <div class="container hero">
+    <div class="hero-left">
+      <h1>Serpil Aydınlar</h1>
+      <p class="tagline">Hacamat Merkezi — Güvenli, Hijyenik ve Şifalı Uygulamalar</p>
+      <p class="hero-lead">Doğal iyileşme ve rahatlama için geleneksel uygulamalar, modern hijyen standartlarıyla buluşuyor.</p>
+      <a href="#iletisim" class="btn btn-primary">Randevu Al</a>
+    </div>
+
+    <div class="hero-right" aria-hidden="true">
+      <div class="badge">sağlık</div>
+    </div>
+
+    <!-- Dekoratif yüzen şekiller -->
+    <div class="float-shape shape-1" aria-hidden="true"></div>
+    <div class="float-shape shape-2" aria-hidden="true"></div>
+
+    <!-- Hacamat kupa dekorları (inline SVG) -->
+    <svg class="cup-deco cup-1" viewBox="0 0 100 120" aria-hidden="true" focusable="false">
+      <g transform="translate(10,6)">
+        <ellipse cx="40" cy="14" rx="36" ry="12" fill="#fff" opacity="0.12"></ellipse>
+        <path d="M4 18 C4 40, 72 40, 72 18 L72 44 C72 62, 4 62, 4 44 Z" fill="#7eb27e" opacity="0.08"></path>
+        <path d="M10 20 C10 38, 66 38, 66 20" stroke="#7eb27e" stroke-width="1.5" fill="none" opacity="0.18"></path>
+        <rect x="28" y="46" width="24" height="10" rx="3" fill="#b33a2f" opacity="0.06"></rect>
+      </g>
+    </svg>
+
+    <svg class="cup-deco cup-2" viewBox="0 0 100 120" aria-hidden="true" focusable="false">
+      <g transform="translate(10,6)">
+        <ellipse cx="40" cy="14" rx="36" ry="12" fill="#fff" opacity="0.10"></ellipse>
+        <path d="M8 20 C8 36, 64 36, 64 20 L64 42 C64 56, 8 56, 8 42 Z" fill="#b33a2f" opacity="0.06"></path>
+        <path d="M12 22 C12 36, 60 36, 60 22" stroke="#b33a2f" stroke-width="1.2" fill="none" opacity="0.14"></path>
+      </g>
+    </svg>
+
+    <!-- Hafif SVG örtü / dalga -->
+    <svg class="hero-wave" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,40 C150,80 350,0 600,30 C850,60 1050,20 1200,40 L1200 120 L0 120 Z" fill="rgba(255,255,255,0.85)"></path>
+    </svg>
+
+  </div>
+</header>
+
+
+<section id="hacamat-nedir" class="container card">
+  <h2>Hacamat Nedir?</h2>
+  <p>Hacamat, vücuttaki toksinlerin atılmasına yardımcı olan geleneksel bir tedavi yöntemidir. Steril ve güvenli ortamda, deneyimli uygulayıcılar tarafından uygulanmaktadır.</p>
+</section>
+
+<section id="hizmetler" class="container grid">
+  <div class="card">
+    <h2>Masaj uygulamaları</h2>
+    <ul class="services">
+      <li><strong>Yüz masajı</strong> — Buccal</li>
+      <li><strong>Kupa Terapisi</strong> — Kas gevşetme ve dolaşım desteği</li>
+      <li><strong>Kuru & Yaş Hacamat</strong> — Kişiye özel seanslar</li>
+      <li><strong>Sırt/Boyun/Bel Seansları</strong> — Hedeflenmiş rahatlama</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Sık Sorulan Sorular</h2>
+    <p>Hacamat acıtır mı? Seans süresi ne kadardır? Kaç seans gerekir? Herkes için uygun mudur? Yan etkisi var mı?</p>
+    <p>Hepsinin cevabı için bizlere ulaşın</p>
+  </div>
+</section>
+
+<section id="sss" class="container card">
+  <h2>Hacemat öncesinde yapılması gerekenler</h2>
+  <p>Randevu saatinden 2 saat öncesinde yeme-içmeyi 
+(su hariç) kesmelisiniz.
+
+Kullandığınız kan sulandırıcı ilaç,  ameliyat öyküsü, kan vermiş olma durumu, adet kanaması durumu, hamilelik, diş tedavisi, kansızlık kronik rahatsızlık (kalp, kanser ) gibi  hastalıklarınızı öncesinden belirtmelisiniz.
+Hacamattan bir gün öncesi ve sonrası cinsel ilişki olmamasını öneriyorum.  Hacamatta abdestli olmasını tavsiye ediyorum.
+
+Hacamat Sonrasında:
+1 gün banyo yapmamanız , 3 gün kadar ise sıcak su ile banyo yapmanızı önermiyorum.
+
+1 gün hayvansal gıda tüketimi önermiyorum. (Hacamat öncesinde ve sonrasında 1-3-7-10 günlük perhizler uygulanabilir. Hacamatın verimini artırır ancak esas olan hacamat öncesi ve sonrası   bir günlük perhizdir)
+İşlem sonrası sıvı kaybından ötürü bol sıvı tüketmelisiniz.</p>
+  
+</section>
+
+<section id="iletisim" class="container contact card">
+  <h2>İletişim</h2>
+  <p>Telefon: <a href="tel:+905055450919">0 505 545 09 19</a></p>
+  <p>WhatsApp: <a href="https://wa.me/905055450919" target="_blank" rel="noopener">Randevu için tıklayınız</a></p>
+  <p class="small">Adres ve randevu bilgileri için lütfen arayın veya WhatsApp üzerinden iletişime geçin.</p>
+</section>
+
+<a href="https://wa.me/905055450919" class="whatsapp-btn" target="_blank" rel="noopener">WhatsApp</a>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <h3>Serpil Aydınlar</h3>
+      <p class="small">Geleneksel hacamat hizmetleri — güvenli ve hijyenik uygulamalar.</p>
+    </div>
+    <div>
+      <h4>İletişim</h4>
+      <p><a href="tel:+905055450919">0 505 545 09 19</a></p>
+      <p><a href="https://wa.me/905055450919" target="_blank" rel="noopener">WhatsApp</a></p>
+    </div>
+    <div>
+      <h4>Çalışma Saatleri</h4>
+      <p class="small">Hafta içi: 09:00 — 18:00<br>Cumartesi: 09:00 — 14:00</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span class="small">© 2025 Serpil Aydınlar. Tüm hakları saklıdır.</span>
+  </div>
+</footer>
+
+<script>
+  // Basit mobil menü kontrolü
+  const menuBtn = document.querySelector('.menu-btn');
+  const mobileNav = document.querySelector('.mobile-nav');
+  function updateMobileBar() {
+    if (window.innerWidth <= 900) document.body.classList.add('has-mobilebar');
+    else document.body.classList.remove('has-mobilebar');
+  }
+  updateMobileBar();
+  window.addEventListener('resize', updateMobileBar);
+
+  menuBtn?.addEventListener('click', ()=> {
+    const isOpen = mobileNav.classList.toggle('open');
+    mobileNav.setAttribute('aria-hidden', String(!isOpen));
+  });
+  mobileNav?.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=> {
+    mobileNav.classList.remove('open');
+    mobileNav.setAttribute('aria-hidden','true');
+  }));
+
+  // Reveal on scroll (basit): .reveal elemanına in-view sınıfı ekler
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=> {
+    entries.forEach(e=>{
+      if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  reveals.forEach(r=>io.observe(r));
+</script>
+
+</body>
+</html>
